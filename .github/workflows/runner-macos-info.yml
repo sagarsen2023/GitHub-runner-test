@@ -8,7 +8,7 @@ on:
 
 jobs:
   macos-runner-info:
-    runs-on: macos-latest-xlarge
+    runs-on: macos-latest
 
     steps:
       - name: Basic OS Information

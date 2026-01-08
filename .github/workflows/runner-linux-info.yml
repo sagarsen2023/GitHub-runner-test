@@ -1,0 +1,54 @@
+name: Runner Diagnostics - Linux
+
+on:
+  push:
+    branches:
+      - runner-linux
+  workflow_dispatch:
+
+jobs:
+  linux-runner-info:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Basic OS Information
+        run: |
+          echo "=== OS Release ==="
+          cat /etc/os-release
+          echo
+          echo "=== Kernel Info ==="
+          uname -a
+
+      - name: CPU Information
+        run: |
+          echo "=== CPU Info (lscpu) ==="
+          lscpu
+
+      - name: Memory Information
+        run: |
+          echo "=== Memory Info ==="
+          free -h
+          echo
+          echo "=== Detailed Memory ==="
+          cat /proc/meminfo
+
+      - name: Storage Information
+        run: |
+          echo "=== Disk Usage ==="
+          df -h
+          echo
+          echo "=== Block Devices ==="
+          lsblk
+
+      - name: System Limits & Uptime
+        run: |
+          echo "=== Uptime ==="
+          uptime
+          echo
+          echo "=== Ulimit ==="
+          ulimit -a
+
+      - name: Environment Variables
+        run: |
+          echo "=== Environment Variables ==="
+          printenv | sort

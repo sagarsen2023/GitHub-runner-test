@@ -1,0 +1,51 @@
+name: Runner Diagnostics - macOS
+
+on:
+  push:
+    branches:
+      - runner-macos
+  workflow_dispatch:
+
+jobs:
+  macos-runner-info:
+    runs-on: macos-latest
+
+    steps:
+      - name: Basic OS Information
+        run: |
+          echo "=== macOS Version ==="
+          sw_vers
+          echo
+          echo "=== Kernel Info ==="
+          uname -a
+
+      - name: CPU Information
+        run: |
+          echo "=== CPU Info ==="
+          sysctl -n machdep.cpu.brand_string
+          sysctl -a | grep machdep.cpu
+
+      - name: Memory Information
+        run: |
+          echo "=== Memory Info ==="
+          vm_stat
+          echo
+          sysctl hw.memsize
+
+      - name: Storage Information
+        run: |
+          echo "=== Disk Usage ==="
+          df -h
+          echo
+          echo "=== Disk Info ==="
+          diskutil list
+
+      - name: System Hardware Summary
+        run: |
+          echo "=== Hardware Overview ==="
+          system_profiler SPHardwareDataType
+
+      - name: Environment Variables
+        run: |
+          echo "=== Environment Variables ==="
+          printenv | sort
